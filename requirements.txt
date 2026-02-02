@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+sqlalchemy[asyncio]
+asyncpg
+pydantic-settings
+tenacity
+pytest
+pytest-asyncio
+httpx
+python-dotenv

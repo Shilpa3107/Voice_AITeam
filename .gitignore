@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+test.db
+*.log
+test_results.txt
+test_report.txt
+test_output.txt
+.vscode/
+node_modules/
+dist/
+build/
