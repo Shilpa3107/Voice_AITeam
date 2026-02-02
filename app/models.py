@@ -1,9 +1,14 @@
+"""
+Database models for the Voice AI microservice.
+Defines the structure for Calls and their associated audio metadata packets.
+"""
 import enum
 from sqlalchemy import Column, Integer, String, Float, Enum, ForeignKey, BigInteger, DateTime, func
 from sqlalchemy.orm import relationship
 from .database import Base
 
 class CallStatus(enum.Enum):
+    """Enumeration of possible call lifecycle states."""
     IN_PROGRESS = "IN_PROGRESS"
     COMPLETED = "COMPLETED"
     PROCESSING_AI = "PROCESSING_AI"
@@ -11,6 +16,9 @@ class CallStatus(enum.Enum):
     ARCHIVED = "ARCHIVED"
 
 class Call(Base):
+    """
+    The main Call entity tracking the status and results of an AI interaction.
+    """
     __tablename__ = "calls"
 
     id = Column(String, primary_key=True, index=True)
@@ -21,13 +29,16 @@ class Call(Base):
     # Track the last sequence number received for ordering validation
     last_sequence = Column(Integer, default=-1)
     
-    # Store AI results
+    # AI Processing Results
     transcript = Column(String, nullable=True)
     sentiment = Column(String, nullable=True)
 
     packets = relationship("CallPacket", back_populates="call")
 
 class CallPacket(Base):
+    """
+    Represents an individual chunk of audio metadata received from the PBX system.
+    """
     __tablename__ = "call_packets"
 
     id = Column(Integer, primary_key=True, index=True)
